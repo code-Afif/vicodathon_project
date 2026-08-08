@@ -1,45 +1,31 @@
 /* =========================================================
    ABTALKS — CHALLENGE DAY
-   Dark Mode Design System
+   FULL WIDTH / RESPONSIVE / ANIMATED
    ========================================================= */
 
 :root {
-  /* ---------- BRAND COLORS ---------- */
-
   --primary: #FFF2B3;
   --background: #0E092A;
   --secondary: #ABB7E2;
   --accent: #94ADFF;
   --surface: #222050;
 
-  /* ---------- SURFACE VARIATIONS ---------- */
-
   --surface-light: #29265A;
   --surface-dark: #17143D;
   --surface-deep: #120F31;
 
-  /* ---------- BORDERS ---------- */
-
   --border: rgba(171, 183, 226, 0.14);
   --border-strong: rgba(148, 173, 255, 0.35);
-  --border-primary: rgba(255, 242, 179, 0.25);
+  --border-primary: rgba(255, 242, 179, 0.28);
 
-  /* ---------- SOFT COLORS ---------- */
+  --primary-soft: rgba(255, 242, 179, 0.09);
+  --accent-soft: rgba(148, 173, 255, 0.10);
 
-  --primary-soft: rgba(255, 242, 179, 0.08);
-  --accent-soft: rgba(148, 173, 255, 0.09);
-  --secondary-soft: rgba(171, 183, 226, 0.08);
-
-  /* ---------- TEXT ---------- */
-
-  --white: #f8f8fa;
-  --text-muted: rgba(171, 183, 226, 0.62);
+  --white: #F8F8FA;
+  --text-muted: rgba(171, 183, 226, 0.65);
   --text-faint: rgba(171, 183, 226, 0.42);
 
-  /* ---------- STATUS ---------- */
-
-  --danger: #ff8b9d;
-  --success: #FFF2B3;
+  --danger: #FF8B9D;
 }
 
 
@@ -51,20 +37,31 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+#root,
+.app,
+.day-page {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-
   background: var(--background);
 
   color: var(--white);
 
   font-family:
-    "Space Grotesk",
     "Sora",
+    "Space Grotesk",
     "DM Sans",
     sans-serif;
 
@@ -79,6 +76,7 @@ input {
 
 button {
   border: 0;
+  cursor: pointer;
 }
 
 a {
@@ -92,43 +90,60 @@ a {
 
 
 /* =========================================================
-   MAIN PAGE
+   PAGE
    ========================================================= */
 
 .day-page {
   min-height: 100vh;
+  width: 100%;
 
   background:
     radial-gradient(
-      circle at 82% 0%,
-      rgba(148, 173, 255, 0.09),
-      transparent 28%
+      circle at 82% -10%,
+      rgba(148, 173, 255, 0.13),
+      transparent 30%
     ),
     radial-gradient(
-      circle at 10% 18%,
+      circle at 10% 30%,
       rgba(255, 242, 179, 0.035),
       transparent 25%
     ),
     var(--background);
 
-  color: var(--white);
+  overflow-x: hidden;
+
+  animation:
+    pageEnter 0.65s ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 
 /* =========================================================
-   APPLICATION HEADER
+   HEADER
    ========================================================= */
 
 .app-header {
-  height: 60px;
+  width: 100%;
+  height: 68px;
 
-  padding: 0 20px;
+  padding: 0 30px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  background: rgba(14, 9, 42, 0.94);
+  background: rgba(14, 9, 42, 0.90);
 
   border-bottom: 1px solid var(--border);
 
@@ -137,28 +152,30 @@ a {
 
   z-index: 100;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 
-/* ---------- BRAND ---------- */
+/* BRAND */
 
 .app-brand {
   color: var(--white);
 
   text-decoration: none;
 
-  font-size: 17px;
+  font-size: 21px;
   font-weight: 900;
 
-  letter-spacing: -0.065em;
+  letter-spacing: -0.07em;
 
-  transition: opacity 0.2s ease;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .app-brand:hover {
-  opacity: 0.85;
+  transform: translateX(2px);
 }
 
 .app-brand span {
@@ -166,51 +183,55 @@ a {
 }
 
 
-/* ---------- HEADER RIGHT ---------- */
+/* HEADER RIGHT */
 
 .header-right {
   display: flex;
   align-items: center;
-
-  gap: 8px;
+  gap: 10px;
 }
 
 
-/* ---------- CHALLENGE COUNTER ---------- */
+/* DAY COUNTER */
 
 .challenge-counter {
-  height: 30px;
+  height: 34px;
 
-  padding: 0 9px;
+  padding: 0 12px;
 
   display: flex;
   align-items: center;
 
-  gap: 7px;
+  gap: 9px;
 
   background: var(--surface);
 
   border: 1px solid var(--border);
 
-  border-radius: 6px;
+  border-radius: 7px;
 
   color: var(--secondary);
 
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-
-  letter-spacing: 0.04em;
 }
 
+.challenge-counter strong {
+  color: var(--primary);
+}
+
+
+/* HEADER PROGRESS */
+
 .header-progress {
-  width: 42px;
-  height: 3px;
+  width: 55px;
+  height: 4px;
 
   overflow: hidden;
 
   background: rgba(171, 183, 226, 0.15);
 
-  border-radius: 99px;
+  border-radius: 100px;
 }
 
 .header-progress div {
@@ -220,16 +241,23 @@ a {
 
   border-radius: inherit;
 
-  transition: width 0.3s ease;
+  animation:
+    progressLoad 1.2s ease both;
+}
+
+@keyframes progressLoad {
+  from {
+    width: 0 !important;
+  }
 }
 
 
-/* ---------- HEADER ICON ---------- */
+/* HEADER BUTTONS */
 
 .header-icon,
 .header-avatar {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
 
   display: grid;
   place-items: center;
@@ -238,29 +266,27 @@ a {
 
   border: 1px solid var(--border);
 
-  border-radius: 6px;
+  border-radius: 7px;
 
   color: var(--secondary);
 
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .header-icon {
-  cursor: pointer;
-
   transition:
     background 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .header-icon:hover {
   background: var(--surface-light);
 
   color: var(--white);
+
+  transform: translateY(-2px);
 }
-
-
-/* ---------- AVATAR ---------- */
 
 .header-avatar {
   background: var(--primary);
@@ -271,20 +297,27 @@ a {
 
   font-weight: 900;
 
-  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.header-avatar:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 20px rgba(255, 242, 179, 0.18);
 }
 
 
 /* =========================================================
-   MAIN LAYOUT
+   FULL WIDTH LAYOUT
    ========================================================= */
 
 .day-layout {
   width: 100%;
 
-  max-width: 1280px;
-
-  margin: 0 auto;
+  min-height: calc(100vh - 68px);
 
   display: flex;
 }
@@ -295,70 +328,73 @@ a {
    ========================================================= */
 
 .day-sidebar {
-  width: 190px;
+  width: 230px;
+  min-width: 230px;
 
-  min-height: calc(100vh - 60px);
+  min-height: calc(100vh - 68px);
 
-  padding: 25px 14px;
+  padding: 34px 18px;
 
   border-right: 1px solid var(--border);
 
   position: sticky;
-  top: 60px;
+  top: 68px;
 
   align-self: flex-start;
 }
 
 
-/* ---------- SIDEBAR LABEL ---------- */
+/* SIDEBAR LABEL */
 
 .sidebar-label {
-  margin: 0 10px 12px;
+  margin: 0 12px 15px;
 
   color: var(--text-muted);
 
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 800;
 
-  letter-spacing: 0.13em;
+  letter-spacing: 0.15em;
 }
 
 
-/* ---------- SIDEBAR LINKS ---------- */
+/* SIDEBAR LINKS */
 
 .sidebar-link {
   width: 100%;
-  height: 38px;
+  height: 43px;
 
-  padding: 0 10px;
+  padding: 0 12px;
 
   display: flex;
   align-items: center;
 
-  gap: 9px;
+  gap: 10px;
 
   background: transparent;
+
+  border: 1px solid transparent;
+
+  border-radius: 7px;
 
   color: var(--text-muted);
 
   text-decoration: none;
 
-  font-size: 10px;
-
-  border: 1px solid transparent;
-
-  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
 
   transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .sidebar-link span {
   color: var(--secondary);
 
-  font-size: 8px;
+  font-size: 9px;
 
   font-weight: 800;
 }
@@ -367,6 +403,8 @@ a {
   background: rgba(34, 32, 80, 0.45);
 
   color: var(--white);
+
+  transform: translateX(3px);
 }
 
 .sidebar-link.active {
@@ -375,6 +413,9 @@ a {
   border-color: var(--border);
 
   color: var(--white);
+
+  box-shadow:
+    inset 3px 0 0 var(--primary);
 }
 
 .sidebar-link.active span {
@@ -382,17 +423,17 @@ a {
 }
 
 
-/* ---------- SIDEBAR PROGRESS ---------- */
+/* SIDEBAR PROGRESS */
 
 .sidebar-bottom {
-  margin: 40px 10px 0;
+  margin: 45px 12px 0;
 
-  padding-top: 18px;
+  padding-top: 22px;
 
   display: flex;
   flex-direction: column;
 
-  gap: 7px;
+  gap: 8px;
 
   border-top: 1px solid var(--border);
 }
@@ -400,29 +441,30 @@ a {
 .sidebar-bottom > span {
   color: var(--text-muted);
 
-  font-size: 8px;
+  font-size: 9px;
+
   font-weight: 800;
 
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .sidebar-bottom strong {
   color: var(--white);
 
-  font-size: 18px;
+  font-size: 22px;
 
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
 }
 
 .sidebar-progress {
   width: 100%;
-  height: 3px;
+  height: 4px;
 
-  margin-top: 2px;
+  margin-top: 3px;
 
   background: rgba(171, 183, 226, 0.14);
 
-  border-radius: 99px;
+  border-radius: 100px;
 
   overflow: hidden;
 }
@@ -433,12 +475,21 @@ a {
   background: var(--primary);
 
   border-radius: inherit;
+
+  animation:
+    sidebarProgress 1.3s ease both;
+}
+
+@keyframes sidebarProgress {
+  from {
+    width: 0 !important;
+  }
 }
 
 .sidebar-bottom small {
   color: var(--secondary);
 
-  font-size: 8px;
+  font-size: 9px;
 }
 
 
@@ -447,13 +498,17 @@ a {
    ========================================================= */
 
 .day-main {
+  flex: 1;
+
   width: 100%;
+  min-width: 0;
 
-  max-width: 930px;
+  max-width: none;
 
-  margin: 0 auto;
-
-  padding: 28px 32px 80px;
+  padding:
+    42px
+    clamp(32px, 5vw, 90px)
+    110px;
 }
 
 
@@ -465,16 +520,19 @@ a {
   display: flex;
   align-items: center;
 
-  gap: 8px;
+  gap: 9px;
 
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 
   color: var(--text-muted);
 
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 800;
 
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
+
+  animation:
+    fadeUp 0.6s 0.1s ease both;
 }
 
 .breadcrumb b {
@@ -487,24 +545,30 @@ a {
    ========================================================= */
 
 .day-hero {
-  padding: 28px;
+  width: 100%;
+
+  min-height: 340px;
+
+  padding: 42px 44px;
 
   display: flex;
+  align-items: center;
   justify-content: space-between;
 
-  gap: 30px;
+  gap: 50px;
 
   background:
     linear-gradient(
-      135deg,
+      125deg,
       #222050 0%,
-      #1c1945 45%,
+      #211e4d 42%,
+      #151039 75%,
       #0E092A 100%
     );
 
-  border: 1px solid rgba(148, 173, 255, 0.22);
+  border: 1px solid rgba(148, 173, 255, 0.24);
 
-  border-radius: 10px;
+  border-radius: 12px;
 
   position: relative;
 
@@ -512,36 +576,90 @@ a {
 
   box-shadow:
     inset 0 1px 0 rgba(255, 242, 179, 0.025);
+
+  animation:
+    heroEnter 0.75s 0.15s ease both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 
-/* ---------- HERO ATMOSPHERE ---------- */
+/* HERO GLOW */
+
+.day-hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  right: -180px;
+  top: -260px;
+
+  background: rgba(148, 173, 255, 0.12);
+
+  border-radius: 50%;
+
+  filter: blur(80px);
+
+  animation:
+    heroGlow 5s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+@keyframes heroGlow {
+  from {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}
 
 .day-hero::after {
   content: "";
 
   position: absolute;
 
-  width: 320px;
-  height: 320px;
+  width: 220px;
+  height: 220px;
 
-  right: -140px;
-  top: -190px;
+  left: -130px;
+  bottom: -170px;
 
-  background: rgba(148, 173, 255, 0.11);
+  background: rgba(255, 242, 179, 0.05);
 
   border-radius: 50%;
 
-  filter: blur(65px);
+  filter: blur(60px);
 
   pointer-events: none;
 }
 
 
-/* ---------- HERO COPY ---------- */
+/* =========================================================
+   HERO COPY
+   ========================================================= */
 
 .hero-copy {
-  max-width: 620px;
+  flex: 1;
+
+  max-width: 850px;
 
   position: relative;
 
@@ -549,28 +667,42 @@ a {
 }
 
 
-/* ---------- DAY BADGE ---------- */
+/* BADGE */
 
 .day-badge {
   display: inline-flex;
   align-items: center;
 
-  gap: 7px;
+  gap: 8px;
 
-  padding: 6px 9px;
+  padding: 8px 11px;
 
-  background: var(--primary-soft);
+  background: rgba(255, 242, 179, 0.08);
 
   border: 1px solid var(--border-primary);
 
-  border-radius: 5px;
+  border-radius: 6px;
 
   color: var(--primary);
 
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 900;
 
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
+
+  animation:
+    badgeFloat 3s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 .day-badge span {
@@ -578,51 +710,80 @@ a {
 }
 
 
-/* ---------- HERO TITLE ---------- */
+/* TITLE */
 
 .hero-copy h1 {
-  margin: 15px 0 10px;
+  margin: 20px 0 15px;
 
   color: var(--white);
 
-  font-size: clamp(32px, 5vw, 46px);
+  font-size: clamp(42px, 5vw, 68px);
 
-  line-height: 1;
+  line-height: 0.98;
 
-  letter-spacing: -0.055em;
+  font-weight: 800;
+
+  letter-spacing: -0.065em;
+
+  animation:
+    titleReveal 0.8s 0.3s ease both;
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    letter-spacing: -0.025em;
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+
+    letter-spacing: -0.065em;
+  }
 }
 
 
-/* ---------- HERO DESCRIPTION ---------- */
+/* DESCRIPTION */
 
 .hero-copy p {
-  max-width: 590px;
+  max-width: 720px;
 
   margin: 0;
 
   color: var(--secondary);
 
-  font-size: 12px;
+  font-size: 15px;
 
-  line-height: 1.65;
+  line-height: 1.7;
+
+  animation:
+    fadeUp 0.7s 0.4s ease both;
 }
 
 
-/* ---------- TASK META ---------- */
+/* META */
 
 .task-meta {
-  margin-top: 16px;
+  margin-top: 22px;
 
   display: flex;
   flex-wrap: wrap;
 
-  gap: 7px;
+  gap: 8px;
+
+  animation:
+    fadeUp 0.7s 0.5s ease both;
 }
 
 .task-meta span {
-  padding: 5px 8px;
+  padding: 7px 10px;
 
-  background: rgba(14, 9, 42, 0.38);
+  background: rgba(14, 9, 42, 0.40);
 
   border: 1px solid var(--border);
 
@@ -630,7 +791,7 @@ a {
 
   color: var(--secondary);
 
-  font-size: 8px;
+  font-size: 9px;
 }
 
 
@@ -639,13 +800,15 @@ a {
    ========================================================= */
 
 .hero-progress-box {
-  min-width: 170px;
-
-  align-self: flex-end;
+  width: 220px;
+  min-width: 220px;
 
   position: relative;
 
   z-index: 2;
+
+  animation:
+    fadeUp 0.7s 0.45s ease both;
 }
 
 .hero-progress-top {
@@ -653,14 +816,15 @@ a {
 
   justify-content: space-between;
 
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 
   color: var(--text-muted);
 
-  font-size: 7px;
+  font-size: 8px;
+
   font-weight: 800;
 
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .hero-progress-top strong {
@@ -669,13 +833,13 @@ a {
 
 .hero-progress {
   width: 100%;
-  height: 4px;
+  height: 5px;
 
   overflow: hidden;
 
   background: rgba(171, 183, 226, 0.15);
 
-  border-radius: 99px;
+  border-radius: 100px;
 }
 
 .hero-progress div {
@@ -685,26 +849,32 @@ a {
 
   border-radius: inherit;
 
-  transition: width 0.3s ease;
+  box-shadow:
+    0 0 12px rgba(255, 242, 179, 0.25);
+
+  animation:
+    progressLoad 1.4s 0.5s ease both;
 }
 
 .hero-progress-box p {
-  margin: 7px 0 0;
+  margin: 9px 0 0;
 
   color: var(--secondary);
 
-  font-size: 8px;
+  font-size: 9px;
 }
 
 
 /* =========================================================
-   CONTENT SECTIONS
+   SECTIONS
    ========================================================= */
 
 .work-section {
-  margin-top: 12px;
+  width: 100%;
 
-  padding: 20px 22px;
+  margin-top: 16px;
+
+  padding: 30px;
 
   background:
     linear-gradient(
@@ -715,10 +885,39 @@ a {
 
   border: 1px solid var(--border);
 
-  border-radius: 9px;
+  border-radius: 10px;
 
   box-shadow:
     inset 0 1px 0 rgba(255, 242, 179, 0.015);
+
+  animation:
+    sectionReveal 0.7s ease both;
+}
+
+.work-section:nth-of-type(2) {
+  animation-delay: 0.15s;
+}
+
+.work-section:nth-of-type(3) {
+  animation-delay: 0.25s;
+}
+
+.work-section:nth-of-type(4) {
+  animation-delay: 0.35s;
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
 }
 
 
@@ -733,7 +932,7 @@ a {
 
   justify-content: space-between;
 
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .section-top > div {
@@ -741,13 +940,13 @@ a {
 
   align-items: center;
 
-  gap: 9px;
+  gap: 11px;
 }
 
 .section-number {
   color: var(--primary);
 
-  font-size: 8px;
+  font-size: 10px;
 
   font-weight: 900;
 }
@@ -757,41 +956,39 @@ a {
 
   color: var(--white);
 
-  font-size: 14px;
+  font-size: 18px;
 
   font-weight: 700;
 
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 
-/* =========================================================
-   SECTION STATUS
-   ========================================================= */
+/* STATUS */
 
 .section-status,
 .proof-required {
-  padding: 4px 7px;
+  padding: 6px 9px;
 
   background: var(--accent-soft);
 
   border: 1px solid var(--border-strong);
 
-  border-radius: 4px;
+  border-radius: 5px;
 
   color: var(--accent);
 
-  font-size: 7px;
+  font-size: 8px;
 
   font-weight: 800;
 
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .requirement-count {
   color: var(--primary);
 
-  font-size: 10px;
+  font-size: 13px;
 
   font-weight: 800;
 }
@@ -804,13 +1001,13 @@ a {
 .task-description {
   color: var(--secondary);
 
-  font-size: 11px;
+  font-size: 14px;
 
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .task-description p {
-  margin: 0 0 10px;
+  margin: 0 0 13px;
 }
 
 .task-description p:last-child {
@@ -818,18 +1015,16 @@ a {
 }
 
 
-/* =========================================================
-   TASK CALLOUT
-   ========================================================= */
+/* CALLOUT */
 
 .task-callout {
-  margin-top: 18px;
+  margin-top: 22px;
 
-  padding: 13px;
+  padding: 16px;
 
   display: flex;
 
-  gap: 11px;
+  gap: 13px;
 
   background:
     linear-gradient(
@@ -838,9 +1033,24 @@ a {
       rgba(148, 173, 255, 0.04)
     );
 
-  border-left: 2px solid var(--primary);
+  border-left: 3px solid var(--primary);
 
-  border-radius: 5px;
+  border-radius: 6px;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.task-callout:hover {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 242, 179, 0.11),
+      rgba(148, 173, 255, 0.06)
+    );
+
+  transform: translateX(4px);
 }
 
 .callout-icon {
@@ -848,7 +1058,7 @@ a {
 
   font-family: monospace;
 
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .task-callout div:last-child {
@@ -856,19 +1066,19 @@ a {
 
   flex-direction: column;
 
-  gap: 3px;
+  gap: 5px;
 }
 
 .task-callout strong {
   color: var(--white);
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .task-callout span {
   color: var(--secondary);
 
-  font-size: 9px;
+  font-size: 10px;
 }
 
 
@@ -876,10 +1086,61 @@ a {
    REQUIREMENTS
    ========================================================= */
 
+.task-progress-area {
+  margin-bottom: 18px;
+}
+
+.task-progress-label {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-bottom: 9px;
+
+  color: var(--secondary);
+
+  font-size: 9px;
+
+  font-weight: 700;
+}
+
+.task-progress-label strong {
+  color: var(--primary);
+}
+
+.task-progress {
+  width: 100%;
+
+  height: 6px;
+
+  overflow: hidden;
+
+  background: rgba(171, 183, 226, 0.12);
+
+  border-radius: 100px;
+}
+
+.task-progress div {
+  height: 100%;
+
+  background: var(--primary);
+
+  border-radius: inherit;
+
+  box-shadow:
+    0 0 15px rgba(255, 242, 179, 0.25);
+
+  transition:
+    width 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+
+
+/* REQUIREMENT LIST */
+
 .requirements {
   border: 1px solid var(--border);
 
-  border-radius: 6px;
+  border-radius: 8px;
 
   overflow: hidden;
 }
@@ -887,13 +1148,13 @@ a {
 .requirement-row {
   width: 100%;
 
-  min-height: 49px;
+  min-height: 62px;
 
-  padding: 0 12px;
+  padding: 0 16px;
 
   display: grid;
 
-  grid-template-columns: 30px 1fr 22px;
+  grid-template-columns: 40px 1fr 25px;
 
   align-items: center;
 
@@ -910,8 +1171,8 @@ a {
   cursor: pointer;
 
   transition:
-    background 0.2s ease,
-    padding 0.2s ease;
+    background 0.25s ease,
+    padding 0.25s ease;
 }
 
 .requirement-row:last-child {
@@ -920,12 +1181,14 @@ a {
 
 .requirement-row:hover {
   background: var(--surface-light);
+
+  padding-left: 20px;
 }
 
 .req-number {
   color: var(--secondary);
 
-  font-size: 8px;
+  font-size: 9px;
 
   font-weight: 800;
 }
@@ -933,12 +1196,14 @@ a {
 .req-name {
   color: var(--white);
 
-  font-size: 10px;
+  font-size: 12px;
+
+  font-weight: 600;
 }
 
 .req-check {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 
   display: grid;
 
@@ -946,25 +1211,30 @@ a {
 
   background: transparent;
 
-  border: 1px solid rgba(148, 173, 255, 0.35);
+  border: 1px solid rgba(148, 173, 255, 0.4);
 
-  border-radius: 4px;
+  border-radius: 5px;
 
   color: var(--background);
 
-  font-size: 10px;
+  font-size: 11px;
 
   font-weight: 900;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 
-/* ---------- COMPLETED REQUIREMENT ---------- */
+/* COMPLETED */
 
 .requirement-row.done {
   background:
     linear-gradient(
       90deg,
-      rgba(255, 242, 179, 0.08),
+      rgba(255, 242, 179, 0.09),
       rgba(148, 173, 255, 0.04)
     );
 }
@@ -983,128 +1253,373 @@ a {
   color: var(--background);
 
   box-shadow:
-    0 0 14px rgba(255, 242, 179, 0.12);
+    0 0 15px rgba(255, 242, 179, 0.13);
+
+  animation:
+    checkPop 0.35s ease both;
+}
+
+@keyframes checkPop {
+
+  0% {
+    transform: scale(0.6);
+  }
+
+  70% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 
 /* =========================================================
-   TASK PROGRESS
+   COMPLETION CELEBRATION
    ========================================================= */
 
-.task-progress-area {
-  margin-top: 16px;
-}
+.completion-celebration {
+  position: relative;
 
-.task-progress-label {
-  display: flex;
+  margin-top: 18px;
 
-  justify-content: space-between;
+  min-height: 105px;
 
-  margin-bottom: 7px;
-
-  color: var(--secondary);
-
-  font-size: 8px;
-}
-
-.task-progress-label strong {
-  color: var(--primary);
-}
-
-.task-progress {
-  width: 100%;
-
-  height: 4px;
-
-  overflow: hidden;
-
-  background: rgba(171, 183, 226, 0.14);
-
-  border-radius: 99px;
-}
-
-.task-progress div {
-  height: 100%;
-
-  background: var(--primary);
-
-  border-radius: inherit;
-
-  transition: width 0.3s ease;
-}
-
-
-/* =========================================================
-   RESOURCES
-   ========================================================= */
-
-.resource-grid {
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  gap: 8px;
-}
-
-.resource-item {
-  min-height: 58px;
-
-  padding: 12px;
+  padding: 20px 22px;
 
   display: flex;
 
   align-items: center;
 
-  justify-content: space-between;
+  gap: 16px;
 
-  background: var(--surface-dark);
+  overflow: hidden;
 
-  border: 1px solid var(--border);
+  background:
+    linear-gradient(
+      100deg,
+      rgba(255, 242, 179, 0.12),
+      rgba(148, 173, 255, 0.08),
+      rgba(34, 32, 80, 0.5)
+    );
 
-  border-radius: 6px;
+  border: 1px solid rgba(255, 242, 179, 0.35);
 
-  color: var(--white);
+  border-radius: 9px;
 
-  text-decoration: none;
+  animation:
+    celebrationEnter
+    0.65s
+    cubic-bezier(.2, .8, .2, 1)
+    both;
 
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  box-shadow:
+    0 0 35px rgba(255, 242, 179, 0.08),
+    inset 0 1px 0 rgba(255, 242, 179, 0.12);
 }
 
-.resource-item:hover {
-  background: var(--surface-light);
+@keyframes celebrationEnter {
 
-  border-color: var(--border-strong);
+  0% {
+    opacity: 0;
 
-  transform: translateY(-1px);
+    transform:
+      translateY(18px)
+      scale(0.96);
+  }
+
+  60% {
+    transform:
+      translateY(-3px)
+      scale(1.015);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
 }
 
-.resource-item div {
+
+/* CELEBRATION GLOW */
+
+.completion-celebration::before {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  left: -50px;
+  top: -80px;
+
+  background: rgba(255, 242, 179, 0.12);
+
+  border-radius: 50%;
+
+  filter: blur(45px);
+
+  animation:
+    celebrationGlow
+    2.5s
+    ease-in-out
+    infinite;
+}
+
+@keyframes celebrationGlow {
+
+  0%,
+  100% {
+    opacity: 0.4;
+
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform: scale(1.2);
+  }
+}
+
+
+/* CELEBRATION ICON */
+
+.celebration-icon {
+  width: 50px;
+  height: 50px;
+
+  flex-shrink: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  background: var(--primary);
+
+  border-radius: 50%;
+
+  color: var(--background);
+
+  font-size: 23px;
+
+  font-weight: 900;
+
+  position: relative;
+
+  z-index: 2;
+
+  animation:
+    celebrationIcon
+    0.7s
+    0.2s
+    cubic-bezier(.2, 1.5, .5, 1)
+    both;
+}
+
+@keyframes celebrationIcon {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      scale(0)
+      rotate(-25deg);
+  }
+
+  70% {
+    transform:
+      scale(1.15)
+      rotate(5deg);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      scale(1)
+      rotate(0);
+  }
+}
+
+
+/* ICON PULSE */
+
+.celebration-icon::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -6px;
+
+  border: 1px solid rgba(255, 242, 179, 0.35);
+
+  border-radius: 50%;
+
+  animation:
+    iconPulse
+    1.8s
+    ease-out
+    infinite;
+}
+
+@keyframes iconPulse {
+
+  0% {
+    opacity: 0.8;
+
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform: scale(1.5);
+  }
+}
+
+
+/* CELEBRATION TEXT */
+
+.celebration-text {
   display: flex;
 
   flex-direction: column;
 
-  gap: 4px;
+  gap: 5px;
+
+  position: relative;
+
+  z-index: 2;
+
+  animation:
+    celebrationText
+    0.6s
+    0.3s
+    ease
+    both;
 }
 
-.resource-item strong {
-  color: var(--white);
+@keyframes celebrationText {
 
-  font-size: 10px;
+  from {
+    opacity: 0;
+
+    transform: translateX(-8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateX(0);
+  }
 }
 
-.resource-item span {
+.celebration-text strong {
+  color: var(--primary);
+
+  font-size: 16px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.02em;
+}
+
+.celebration-text span {
   color: var(--secondary);
 
-  font-size: 8px;
+  font-size: 10px;
+
+  line-height: 1.5;
 }
 
-.resource-item b {
-  color: var(--accent);
 
-  font-size: 14px;
+/* =========================================================
+   CONFETTI
+   ========================================================= */
+
+.celebration-confetti {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.celebration-confetti span {
+  position: absolute;
+
+  top: -12px;
+
+  left: calc(
+    3% + (var(--i) * 4.5%)
+  );
+
+  width: 5px;
+  height: 10px;
+
+  background: var(--primary);
+
+  border-radius: 2px;
+
+  opacity: 0;
+
+  animation:
+    confettiFall
+    1.8s
+    calc(var(--i) * 0.06s)
+    ease-out
+    forwards;
+}
+
+.celebration-confetti span:nth-child(3n) {
+  background: var(--accent);
+}
+
+.celebration-confetti span:nth-child(4n) {
+  background: var(--secondary);
+}
+
+.celebration-confetti span:nth-child(5n) {
+  background: var(--primary);
+
+  width: 8px;
+  height: 5px;
+}
+
+@keyframes confettiFall {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(-20px)
+      rotate(0deg);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translateY(130px)
+      translateX(
+        calc(
+          (var(--i) - 9) * 7px
+        )
+      )
+      rotate(540deg);
+  }
 }
 
 
@@ -1113,21 +1628,22 @@ a {
    ========================================================= */
 
 .proof-intro {
-  margin: -6px 0 18px;
+  margin: -6px 0 22px;
 
   color: var(--secondary);
 
-  font-size: 10px;
+  font-size: 12px;
 
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .proof-fields {
   display: grid;
 
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
 
-  gap: 10px;
+  gap: 14px;
 }
 
 .proof-input label {
@@ -1135,23 +1651,23 @@ a {
 
   align-items: center;
 
-  gap: 7px;
+  gap: 8px;
 
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 
   color: var(--white);
 
-  font-size: 9px;
+  font-size: 11px;
 
   font-weight: 700;
 }
 
 
-/* ---------- INPUT ICON ---------- */
+/* INPUT LOGO */
 
 .input-logo {
-  width: 21px;
-  height: 21px;
+  width: 25px;
+  height: 25px;
 
   display: grid;
 
@@ -1161,45 +1677,41 @@ a {
 
   border: 1px solid var(--border-strong);
 
-  border-radius: 4px;
+  border-radius: 5px;
 
   color: var(--accent);
 
-  font-size: 7px;
+  font-size: 8px;
 
   font-weight: 900;
 }
 
-.input-logo.linkedin {
-  font-size: 9px;
-}
 
-
-/* ---------- INPUT ---------- */
+/* INPUT */
 
 .proof-input input {
   width: 100%;
 
-  height: 42px;
+  height: 48px;
 
-  padding: 0 10px;
+  padding: 0 13px;
 
   background: var(--surface-dark);
 
   border: 1px solid var(--border);
 
-  border-radius: 5px;
+  border-radius: 6px;
 
   outline: none;
 
   color: var(--white);
 
-  font-size: 9px;
+  font-size: 11px;
 
   transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .proof-input input::placeholder {
@@ -1216,7 +1728,7 @@ a {
   border-color: var(--primary);
 
   box-shadow:
-    0 0 0 2px rgba(255, 242, 179, 0.06);
+    0 0 0 3px rgba(255, 242, 179, 0.06);
 }
 
 
@@ -1225,21 +1737,42 @@ a {
    ========================================================= */
 
 .form-error {
-  margin-top: 12px;
+  margin-top: 13px;
 
-  padding: 9px 10px;
+  padding: 11px 12px;
 
   background: rgba(255, 139, 157, 0.06);
 
   border: 1px solid rgba(255, 139, 157, 0.20);
 
-  border-radius: 5px;
+  border-radius: 6px;
 
   color: var(--danger);
 
-  font-size: 9px;
+  font-size: 10px;
 
   line-height: 1.5;
+
+  animation:
+    shake
+    0.35s
+    ease;
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
 }
 
 
@@ -1250,9 +1783,9 @@ a {
 .complete-button {
   width: 100%;
 
-  height: 48px;
+  height: 54px;
 
-  margin-top: 14px;
+  margin-top: 16px;
 
   display: flex;
 
@@ -1266,32 +1799,64 @@ a {
 
   border: 1px solid var(--primary);
 
-  border-radius: 6px;
+  border-radius: 7px;
 
   color: var(--background);
 
-  font-size: 11px;
+  font-size: 12px;
 
   font-weight: 900;
 
   cursor: pointer;
 
+  position: relative;
+
+  overflow: hidden;
+
   box-shadow:
-    0 8px 25px rgba(255, 242, 179, 0.08);
+    0 8px 30px rgba(255, 242, 179, 0.08);
 
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* BUTTON SHINE */
+
+.complete-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 70%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  transition: left 0.6s ease;
+}
+
+.complete-button:hover::before {
+  left: 140%;
 }
 
 .complete-button:hover {
-  background: #fff6c9;
-
-  transform: translateY(-1px);
+  transform: translateY(-3px);
 
   box-shadow:
-    0 10px 30px rgba(255, 242, 179, 0.18);
+    0 14px 38px rgba(255, 242, 179, 0.18);
 }
 
 .complete-button:active {
@@ -1299,56 +1864,60 @@ a {
 }
 
 .complete-button b {
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .proof-note {
-  margin: 8px 0 0;
+  margin: 9px 0 0;
 
   color: var(--text-faint);
 
-  font-size: 8px;
+  font-size: 9px;
 
   text-align: center;
 }
 
 
 /* =========================================================
-   COMPLETED SCREEN
+   COMPLETED PAGE
    ========================================================= */
 
 .completed-page {
+  width: 100%;
   min-height: 100vh;
 
   display: grid;
 
   place-items: center;
 
-  padding: 25px;
+  padding: 30px;
 
   background:
     radial-gradient(
       circle at 50% 30%,
-      rgba(34, 32, 80, 0.7),
+      rgba(34, 32, 80, 0.8),
       transparent 45%
     ),
     var(--background);
 }
 
 .completed-content {
-  width: min(100%, 500px);
+  width: min(100%, 600px);
 
   text-align: center;
+
+  animation:
+    heroEnter
+    0.7s
+    ease
+    both;
 }
 
-
-/* ---------- COMPLETION ICON ---------- */
-
 .completed-icon {
-  width: 52px;
-  height: 52px;
+  width: 64px;
+  height: 64px;
 
-  margin: 0 auto 18px;
+  margin: 0 auto 22px;
 
   display: grid;
 
@@ -1358,82 +1927,91 @@ a {
 
   border: 1px solid rgba(255, 242, 179, 0.35);
 
-  border-radius: 9px;
+  border-radius: 12px;
 
   color: var(--primary);
 
-  font-size: 20px;
+  font-size: 24px;
 
   box-shadow:
-    0 0 30px rgba(255, 242, 179, 0.08);
+    0 0 40px rgba(255, 242, 179, 0.08);
+
+  animation:
+    completionPulse
+    2.5s
+    ease-in-out
+    infinite;
 }
 
+@keyframes completionPulse {
 
-/* ---------- COMPLETION LABEL ---------- */
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px rgba(255, 242, 179, 0.05);
+  }
+
+  50% {
+    box-shadow:
+      0 0 45px rgba(255, 242, 179, 0.15);
+  }
+}
 
 .completed-label {
   color: var(--primary);
 
-  font-size: 9px;
+  font-size: 10px;
 
   font-weight: 900;
 
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
 }
 
-
-/* ---------- COMPLETION HEADING ---------- */
-
 .completed-content h1 {
-  margin: 14px 0;
+  margin: 16px 0;
 
   color: var(--white);
 
-  font-size: clamp(38px, 9vw, 60px);
+  font-size: clamp(42px, 8vw, 72px);
 
-  line-height: 0.98;
+  line-height: 0.95;
 
-  letter-spacing: -0.06em;
+  letter-spacing: -0.065em;
 }
-
-
-/* ---------- COMPLETION DESCRIPTION ---------- */
 
 .completed-content p {
   color: var(--secondary);
 
-  font-size: 11px;
+  font-size: 13px;
 
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
-
-/* ---------- COMPLETION STATS ---------- */
-
 .completed-stats {
-  margin: 28px 0;
+  margin: 32px 0;
 
   display: grid;
 
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns:
+    repeat(3, 1fr);
 
   background: var(--surface);
 
   border: 1px solid var(--border);
 
-  border-radius: 7px;
+  border-radius: 8px;
 
   overflow: hidden;
 }
 
 .completed-stats div {
-  padding: 15px 7px;
+  padding: 18px 8px;
 
   display: flex;
 
   flex-direction: column;
 
-  gap: 5px;
+  gap: 6px;
 
   border-right: 1px solid var(--border);
 }
@@ -1445,46 +2023,66 @@ a {
 .completed-stats strong {
   color: var(--primary);
 
-  font-size: 20px;
+  font-size: 24px;
 }
 
 .completed-stats span {
   color: var(--secondary);
 
-  font-size: 7px;
+  font-size: 8px;
 
   font-weight: 700;
 }
 
-
-/* ---------- DASHBOARD LINK ---------- */
-
 .completed-content a {
   display: inline-flex;
 
-  padding: 11px 15px;
+  padding: 13px 18px;
 
   border: 1px solid var(--border-strong);
 
-  border-radius: 6px;
+  border-radius: 7px;
 
   color: var(--accent);
 
   text-decoration: none;
 
-  font-size: 9px;
+  font-size: 10px;
 
   font-weight: 800;
 
   transition:
-    background 0.2s ease,
-    color 0.2s ease;
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .completed-content a:hover {
   background: var(--accent);
 
   color: var(--background);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   FADE ANIMATION
+   ========================================================= */
+
+@keyframes fadeUp {
+
+  from {
+    opacity: 0;
+
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
 }
 
 
@@ -1492,47 +2090,53 @@ a {
    TABLET
    ========================================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
 
   .day-sidebar {
-    width: 165px;
+    width: 200px;
+    min-width: 200px;
   }
 
   .day-main {
-    padding-left: 22px;
-    padding-right: 22px;
+    padding:
+      32px
+      25px
+      80px;
   }
 
   .day-hero {
-    flex-direction: column;
+    padding: 35px;
+
+    gap: 30px;
+  }
+
+  .hero-copy h1 {
+    font-size: 48px;
   }
 
   .hero-progress-box {
-    width: 100%;
-
-    min-width: 0;
-
-    align-self: stretch;
+    width: 180px;
+    min-width: 180px;
   }
 }
 
 
 /* =========================================================
-   MOBILE — 390px TARGET
+   MOBILE — 390px
    ========================================================= */
 
 @media (max-width: 700px) {
 
-  /* ---------- HEADER ---------- */
+  /* HEADER */
 
   .app-header {
-    height: 56px;
+    height: 58px;
 
-    padding: 0 12px;
+    padding: 0 14px;
   }
 
   .app-brand {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .header-right {
@@ -1544,130 +2148,155 @@ a {
   }
 
   .header-avatar {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
   }
 
   .challenge-counter {
-    height: 28px;
+    height: 29px;
 
-    padding: 0 7px;
+    padding: 0 8px;
 
     font-size: 8px;
   }
 
   .header-progress {
-    width: 34px;
+    width: 32px;
+    height: 3px;
   }
 
 
-  /* ---------- REMOVE SIDEBAR ---------- */
+  /* SIDEBAR */
 
   .day-sidebar {
     display: none;
   }
 
 
-  /* ---------- MAIN ---------- */
+  /* MAIN */
+
+  .day-layout {
+    display: block;
+  }
 
   .day-main {
     width: 100%;
 
-    max-width: none;
-
-    padding: 16px 12px 60px;
+    padding:
+      20px
+      13px
+      60px;
   }
 
 
-  /* ---------- BREADCRUMB ---------- */
+  /* BREADCRUMB */
 
   .breadcrumb {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 
     font-size: 7px;
   }
 
 
-  /* ---------- HERO ---------- */
+  /* HERO */
 
   .day-hero {
-    padding: 20px 16px;
+    min-height: auto;
+
+    padding: 24px 18px;
 
     flex-direction: column;
 
-    gap: 20px;
+    align-items: stretch;
+
+    gap: 24px;
 
     border-radius: 9px;
   }
 
   .day-badge {
-    padding: 6px 8px;
-
     font-size: 7px;
+
+    padding: 6px 8px;
   }
 
   .hero-copy h1 {
-    margin-top: 14px;
+    margin: 16px 0 12px;
 
-    font-size: 34px;
+    font-size:
+      clamp(
+        34px,
+        11vw,
+        44px
+      );
 
-    line-height: 1.02;
+    line-height: 1;
   }
 
   .hero-copy p {
     font-size: 11px;
 
-    line-height: 1.65;
+    line-height: 1.7;
   }
 
   .task-meta {
-    margin-top: 14px;
+    margin-top: 15px;
+
+    gap: 5px;
   }
 
   .task-meta span {
+    padding: 5px 7px;
+
     font-size: 7px;
   }
 
   .hero-progress-box {
     width: 100%;
+
+    min-width: 0;
   }
 
 
-  /* ---------- SECTIONS ---------- */
+  /* SECTIONS */
 
   .work-section {
-    padding: 17px 14px;
+    margin-top: 11px;
 
-    margin-top: 10px;
+    padding: 20px 15px;
 
     border-radius: 8px;
   }
 
   .section-top {
-    margin-bottom: 15px;
+    margin-bottom: 17px;
   }
 
   .section-top h2 {
-    font-size: 13px;
+    font-size: 15px;
+  }
+
+  .section-number {
+    font-size: 8px;
   }
 
 
-  /* ---------- TASK ---------- */
+  /* TASK */
 
   .task-description {
-    font-size: 10px;
+    font-size: 11px;
 
-    line-height: 1.7;
+    line-height: 1.75;
   }
 
   .task-callout {
-    padding: 11px;
+    padding: 12px;
 
-    margin-top: 15px;
+    margin-top: 16px;
   }
 
   .task-callout strong {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .task-callout span {
@@ -1675,56 +2304,103 @@ a {
   }
 
 
-  /* ---------- REQUIREMENTS ---------- */
+  /* REQUIREMENTS */
 
   .requirement-row {
-    min-height: 48px;
+    min-height: 52px;
 
-    grid-template-columns: 27px 1fr 22px;
+    padding: 0 11px;
 
-    padding: 0 10px;
+    grid-template-columns:
+      30px 1fr 22px;
+  }
+
+  .requirement-row:hover {
+    padding-left: 11px;
   }
 
   .req-name {
-    font-size: 9px;
+    font-size: 10px;
   }
 
 
-  /* ---------- RESOURCES ---------- */
+  /* CELEBRATION */
 
-  .resource-grid {
-    grid-template-columns: 1fr;
-  }
+  .completion-celebration {
+    min-height: 100px;
 
-
-  /* ---------- PROOF ---------- */
-
-  .proof-fields {
-    grid-template-columns: 1fr;
+    padding: 17px;
 
     gap: 13px;
   }
 
-  .proof-intro {
+  .celebration-icon {
+    width: 44px;
+    height: 44px;
+
+    font-size: 19px;
+  }
+
+  .celebration-text strong {
+    font-size: 13px;
+  }
+
+  .celebration-text span {
     font-size: 9px;
   }
 
+
+  /* PROOF */
+
+  .proof-fields {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  .proof-intro {
+    font-size: 10px;
+  }
+
+  .proof-input label {
+    font-size: 10px;
+  }
+
   .proof-input input {
-    height: 44px;
+    height: 46px;
 
     font-size: 10px;
   }
 
   .complete-button {
-    height: 48px;
+    height: 50px;
 
     font-size: 10px;
+  }
+
+
+  /* COMPLETION */
+
+  .completed-page {
+    padding: 20px;
+  }
+
+  .completed-content h1 {
+    font-size: 46px;
+  }
+
+  .completed-content p {
+    font-size: 11px;
+  }
+
+  .completed-stats strong {
+    font-size: 20px;
   }
 }
 
 
 /* =========================================================
-   VERY SMALL PHONES
+   SMALL PHONES
    ========================================================= */
 
 @media (max-width: 360px) {
@@ -1735,15 +2411,15 @@ a {
   }
 
   .day-hero {
-    padding: 18px 14px;
+    padding: 21px 15px;
   }
 
   .hero-copy h1 {
-    font-size: 30px;
+    font-size: 32px;
   }
 
   .work-section {
-    padding: 15px 12px;
+    padding: 17px 12px;
   }
 
   .challenge-counter span:last-child {
@@ -1751,7 +2427,7 @@ a {
   }
 
   .header-progress {
-    width: 28px;
+    width: 26px;
   }
 }
 
@@ -1765,10 +2441,12 @@ a {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
 
     transition-duration: 0.01ms !important;
 
-    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
